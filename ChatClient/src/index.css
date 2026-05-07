@@ -1,0 +1,119 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-void:       #0d0e11;
+  --bg-surface:    #141519;
+  --bg-raised:     #1c1d23;
+  --bg-overlay:    #22242c;
+  --bg-hover:      #2a2c36;
+  --bg-active:     #2e3140;
+
+  --border:        #2a2c36;
+  --border-subtle: #1e2028;
+
+  --text-primary:  #e8eaf0;
+  --text-secondary:#8b8fa8;
+  --text-muted:    #555870;
+  --text-inverse:  #0d0e11;
+
+  --accent:        #5b7cfa;
+  --accent-hover:  #6e8dfb;
+  --accent-dim:    rgba(91, 124, 250, 0.15);
+  --accent-glow:   rgba(91, 124, 250, 0.35);
+
+  --online:        #3dd68c;
+  --offline:       #555870;
+  --typing:        #f5a623;
+
+  --msg-own-bg:    #1e2f6a;
+  --msg-own-border:#2d4199;
+  --msg-other-bg:  #1c1d23;
+
+  --danger:        #f04747;
+  --success:       #3dd68c;
+
+  --font-main:     'DM Sans', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+
+  --radius-sm:     6px;
+  --radius-md:     10px;
+  --radius-lg:     14px;
+  --radius-xl:     20px;
+  --radius-full:   9999px;
+
+  --sidebar-w:     260px;
+  --topbar-h:      56px;
+  --input-h:       64px;
+
+  --transition:    150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+
+button {
+  font-family: var(--font-main);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: var(--font-main);
+  outline: none;
+  border: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
