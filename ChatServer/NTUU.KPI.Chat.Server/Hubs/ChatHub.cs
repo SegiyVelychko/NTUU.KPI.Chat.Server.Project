@@ -283,26 +283,26 @@ public sealed class ChatHub(
 
         var otherUserIdParsed = new UserId(otherUserId);
 
-        // Check if a direct room already exists between these two users.
-        var myChatIds = await userService.GetUserChatRoomsAsync(userId.Value);
-        foreach (var chatId in myChatIds)
+        // Search both participants' room lists for an existing Direct room.
+        // Checking both sides makes this resilient to partial state (e.g. one side
+        // lost their list after a server restart with in-memory storage).
+        var myRoomIds    = await userService.GetUserChatRoomsAsync(userId.Value);
+        var otherRoomIds = await userService.GetUserChatRoomsAsync(otherUserIdParsed);
+
+        // Intersect: rooms that both users are members of
+        var commonIds = myRoomIds.Intersect(otherRoomIds);
+        foreach (var chatId in commonIds)
         {
             var room = await chatService.GetRoomAsync(chatId);
-            if (room.Type != ChatType.Direct) continue;
-
-            var members = await chatService.GetMembersAsync(chatId);
-            if (members.Any(m => m == otherUserIdParsed))
+            if (room.Type == ChatType.Direct)
                 return room;
         }
 
-        // Create new direct room and add both members.
+        // No existing room — create new and add both members.
         var newRoom = await chatService.CreateRoomAsync("Direct", ChatType.Direct, userId.Value);
         await chatService.AddMemberAsync(newRoom.Id, otherUserIdParsed);
 
-        // Fetch the final room state (with both members) to send to the other user.
         var finalRoom = await chatService.GetRoomAsync(newRoom.Id);
-
-        // Notify the other user so the room appears in their sidebar immediately.
         await NotifyUserJoinedAsync(otherUserIdParsed, finalRoom);
 
         return finalRoom;

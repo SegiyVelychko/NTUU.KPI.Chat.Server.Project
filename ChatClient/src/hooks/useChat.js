@@ -108,11 +108,18 @@ export function useChat() {
 
       setCurrentUser({ id: userId, name: displayName })
       setNameCache(prev => ({ ...prev, [userId]: displayName }))
+      setRooms([]) // clear before loading fresh list
 
       // Restore the user's rooms from server-side persistent state.
       try {
         const myRooms = await chat.getMyRooms()
-        setRooms(myRooms ?? [])
+        if (myRooms?.length) {
+          setRooms(prev => {
+            const seen = new Set(prev.map(r => r.id?.value ?? r.id))
+            const fresh = myRooms.filter(r => !seen.has(r.id?.value ?? r.id))
+            return [...prev, ...fresh]
+          })
+        }
       } catch (e) {
         console.warn('Failed to load rooms on connect:', e)
       }
